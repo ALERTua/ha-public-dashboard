@@ -4,22 +4,33 @@ updates:
     directory: "/public-dashboard/rootfs/app"
     schedule:
       interval: "weekly"
+    # the cooldown applies only to version updates, security updates come at once
+    cooldown:
+      default-days: 3
   - package-ecosystem: npm
     directory: "/public-dashboard/rootfs/var/www"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
   - package-ecosystem: docker
     directory: "/public-dashboard"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
   - package-ecosystem: docker
     directory: "/public-dashboard/rootfs/var/www"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]
