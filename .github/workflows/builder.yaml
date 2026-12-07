@@ -37,3 +37,12 @@ jobs:
       context: public-dashboard
       alert-server: ${{ github.event_name != 'workflow_dispatch' || inputs.alert-server }}
       push: ${{ github.event_name == 'workflow_dispatch' && inputs.push }}
+
+  dependabot-merge:
+    # merges a patch or minor update of Dependabot after the image build passes
+    needs: build
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.2.0
+    permissions:
+      contents: write # merge of the pull request
+      pull-requests: write # merge of the pull request
